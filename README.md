@@ -66,4 +66,7 @@ cargo build --release
 
 代码采用 MIT 或 Apache-2.0 双许可，任选其一，见 [LICENSE-MIT](LICENSE-MIT) 和 [LICENSE-APACHE](LICENSE-APACHE)。
 
-内置字体：[Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) 和 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)，均采用 SIL Open Font License 1.1，见 `assets/fonts/`。
+内置字体（见 `assets/fonts/`）：
+
+- 中文：[Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC)，SIL Open Font License 1.1。
+- 数字：Binance PLEX，来自 Binance，字体文件未附带许可证；版权归原作者所有。

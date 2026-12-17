@@ -1499,7 +1499,7 @@ fn configure_style(ctx: &egui::Context) {
     );
     fonts.font_data.insert(
         "mono".to_owned(),
-        egui::FontData::from_static(include_bytes!("../assets/fonts/JetBrainsMono-Regular.ttf")).into(),
+        egui::FontData::from_static(include_bytes!("../assets/fonts/Binance PLEX.ttf")).into(),
     );
 
     fonts.families.insert(

@@ -1,6 +1,6 @@
 [package]
 name = "windows-time-sync"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 description = "Windows 时间同步工具：多源测时、自动校正系统时间，带表盘界面"
 license = "MIT OR Apache-2.0"

@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.2] - 2026-12-17
+
+### 变更
+
+- 数字字体换回 Binance PLEX（替代 1.0.0 起使用的 JetBrains Mono）。
+
 ## [1.0.1] - 2026-12-17
 
 ### 变更
@@ -24,5 +30,6 @@
 - 检查更新：查询 GitHub Releases 的最新版本，有新版时提示。
 - 倒计时闹钟：15/45/90 分钟和自定义时长。
 
+[1.0.2]: https://github.com/Ray7Hwang/WindowsTimeSync/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Ray7Hwang/WindowsTimeSync/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Ray7Hwang/WindowsTimeSync/releases/tag/v1.0.0
