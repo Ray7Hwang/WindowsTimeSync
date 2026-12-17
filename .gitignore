@@ -1,0 +1,5 @@
+target/
+dist/
+*.exe
+time_sync.log*
+settings.json

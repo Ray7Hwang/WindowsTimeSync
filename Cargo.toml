@@ -1,0 +1,40 @@
+[package]
+name = "windows-time-sync"
+version = "1.0.0"
+edition = "2024"
+description = "Windows 时间同步工具：多源测时、自动校正系统时间，带表盘界面"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Ray7Hwang/WindowsTimeSync"
+readme = "README.md"
+rust-version = "1.88"
+
+[[bin]]
+name = "WindowsTimeSync"
+path = "src/main.rs"
+
+[dependencies]
+chrono = "0.4.44"
+chrono-tz = "0.10.4"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_System_Registry",
+    "Win32_Globalization",
+    "Win32_UI_Controls_Dialogs"
+]}
+eframe = "0.33.3"
+egui = "0.33.3"
+ureq = "3.2.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.149"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
