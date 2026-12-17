@@ -1,0 +1,15 @@
+# 每周检查一次依赖更新，有新版本时自动开 PR
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # egui 和 eframe 必须同版本，放在一个 PR 里一起升
+      egui:
+        patterns: ["egui", "eframe"]

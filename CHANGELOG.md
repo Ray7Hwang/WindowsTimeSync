@@ -2,6 +2,14 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.1] - 2026-12-17
+
+### 变更
+
+- 依赖全部升级到最新版：egui/eframe 0.33 → 0.38，windows 0.62 → 0.101，ureq 3.6，chrono 0.4.46，serde_json 1.0.157。
+- 发布流程改用 Node 24 版本的 Action（checkout v7、action-gh-release v3），消除 Node 20 弃用警告。
+- 新增 Dependabot：每周自动检查 Action 和 Rust 依赖的更新。
+
 ## [1.0.0] - 2026-12-17
 
 第一个公开版本。
@@ -16,4 +24,5 @@
 - 检查更新：查询 GitHub Releases 的最新版本，有新版时提示。
 - 倒计时闹钟：15/45/90 分钟和自定义时长。
 
+[1.0.1]: https://github.com/Ray7Hwang/WindowsTimeSync/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Ray7Hwang/WindowsTimeSync/releases/tag/v1.0.0

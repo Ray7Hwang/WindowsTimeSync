@@ -165,7 +165,9 @@ impl Default for TimeSyncApp {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 impl eframe::App for TimeSyncApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, root_ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        let ctx_owned = root_ui.ctx().clone();
+        let ctx = &ctx_owned;
         self.local_time = Local::now();
 
         // 同步中时旋转刷新图标
@@ -259,7 +261,7 @@ impl eframe::App for TimeSyncApp {
 
         egui::CentralPanel::default()
             .frame(panel_frame)
-            .show(ctx, |ui| {
+            .show(root_ui, |ui| {
                 // ── 蓝天白云背景 ──
                 let rect = ctx.input(|i| i.content_rect());
                 let texture = self.bg_texture.get_or_insert_with(|| {
@@ -475,9 +477,9 @@ impl eframe::App for TimeSyncApp {
                                 let te = egui::TextEdit::singleline(&mut input)
                                     .font(egui::FontId::proportional(14.0))
                                     .text_color(Color32::WHITE)
-                                    .horizontal_align(egui::Align::Center)
+                                    .align(egui::Align2::CENTER_CENTER)
                                     .desired_width(input_rect.width())
-                                    .frame(false)
+                                    .frame(egui::Frame::NONE)
                                     .return_key(None);
                                 let resp = ui.put(input_rect, te);
                                 self.custom_input = input;
@@ -1473,7 +1475,7 @@ fn is_admin() -> bool {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 fn configure_style(ctx: &egui::Context) {
-    let mut style = (*ctx.style()).clone();
+    let mut style = (*ctx.global_style()).clone();
 
     style.text_styles.insert(
         egui::TextStyle::Body,
@@ -1487,7 +1489,7 @@ fn configure_style(ctx: &egui::Context) {
     style.visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, COLOR_TEXT);
     style.visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, COLOR_TEXT);
 
-    ctx.set_style(style);
+    ctx.set_global_style(style);
 
     let mut fonts = egui::FontDefinitions::default();
     fonts.font_data.insert(

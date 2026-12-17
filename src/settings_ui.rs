@@ -192,7 +192,7 @@ impl TimeSyncApp {
             egui::pos2(screen.min.x + 16.0, screen.max.y - 16.0 - size.y),
             size,
         );
-        let resp = ui.interact(rect, egui::Id::new("settings_button"), egui::Sense::click());
+        let resp = ui.interact(rect, egui::Id::unique("settings_button"), egui::Sense::click());
         let painter = ui.painter();
         let alpha = if resp.hovered() { 120 } else { 85 };
         painter.rect_filled(rect, size.y / 2.0, Color32::from_rgba_unmultiplied(255, 255, 255, alpha));
@@ -243,7 +243,7 @@ impl TimeSyncApp {
             ..Default::default()
         };
         let mut close = false;
-        let modal = egui::Modal::new(egui::Id::new("settings_dialog"))
+        let modal = egui::Modal::new(egui::Id::unique("settings_dialog"))
             .frame(frame)
             .backdrop_color(Color32::from_black_alpha(140))
             .show(ctx, |ui| {
